@@ -1,0 +1,172 @@
+/* Crypt Kit — shared kit styles. Imported once by the app shell. */
+
+:root {
+  --crypt-bg: #0a0a12;
+  --crypt-bg-soft: #0e0e1a;
+  --crypt-panel: #14101f;
+  --crypt-panel-2: #1c1530;
+  --crypt-line: #2c2350;
+  --crypt-text: #f2f0ff;
+  --crypt-muted: #9b96b3;
+  --crypt-accent: #a6ff00;
+  --crypt-accent-dim: #7cc400;
+  --crypt-amber: #ffb020;
+  --crypt-danger: #ff4d5e;
+  --crypt-purple: #8b5cf6;
+  --crypt-radius: 12px;
+}
+
+/* --- GhostButton --- */
+.ck-btn {
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.6rem 1.15rem;
+  border-radius: var(--crypt-radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+  white-space: nowrap;
+}
+.ck-btn:active { transform: translateY(1px); }
+.ck-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.ck-btn--primary {
+  background: var(--crypt-accent);
+  color: #0a0a12;
+  box-shadow: 0 0 18px rgba(166, 255, 0, 0.28);
+}
+.ck-btn--primary:hover:not(:disabled) { box-shadow: 0 0 28px rgba(166, 255, 0, 0.45); }
+.ck-btn--ghost {
+  background: transparent;
+  color: var(--crypt-text);
+  border-color: var(--crypt-line);
+}
+.ck-btn--ghost:hover:not(:disabled) { border-color: var(--crypt-accent); color: var(--crypt-accent); }
+.ck-btn--danger {
+  background: transparent;
+  color: var(--crypt-danger);
+  border-color: rgba(255, 77, 94, 0.55);
+}
+.ck-btn--danger:hover:not(:disabled) { background: rgba(255, 77, 94, 0.12); }
+.ck-btn--small { padding: 0.35rem 0.75rem; font-size: 0.85rem; }
+
+/* --- HauntedCard --- */
+.ck-card {
+  background: linear-gradient(180deg, var(--crypt-panel-2), var(--crypt-panel));
+  border: 1px solid var(--crypt-line);
+  border-radius: var(--crypt-radius);
+  padding: 1.1rem 1.2rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  position: relative;
+}
+.ck-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 1.2rem; right: 1.2rem;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--crypt-accent), transparent);
+  opacity: 0.55;
+}
+.ck-card__title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.15rem;
+  margin: 0 0 0.25rem;
+  color: var(--crypt-text);
+}
+.ck-card__sub { color: var(--crypt-muted); font-size: 0.9rem; margin: 0 0 0.75rem; }
+.ck-card__footer { margin-top: 0.9rem; display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
+
+/* --- CursedInput --- */
+.ck-field { display: flex; flex-direction: column; gap: 0.35rem; }
+.ck-field__label { font-size: 0.85rem; font-weight: 700; color: var(--crypt-muted); letter-spacing: 0.04em; text-transform: uppercase; }
+.ck-input {
+  font: inherit;
+  background: var(--crypt-bg-soft);
+  color: var(--crypt-text);
+  border: 1px solid var(--crypt-line);
+  border-radius: var(--crypt-radius);
+  padding: 0.65rem 0.85rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+.ck-input::placeholder { color: var(--crypt-muted); opacity: 0.7; }
+.ck-input:focus { outline: 2px solid var(--crypt-accent); outline-offset: 1px; border-color: var(--crypt-accent); }
+.ck-select { appearance: auto; }
+
+/* --- HauntedBadge --- */
+.ck-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+.ck-badge--cursed { color: var(--crypt-purple); border-color: var(--crypt-purple); background: rgba(139, 92, 246, 0.12); }
+.ck-badge--banished { color: var(--crypt-accent); border-color: var(--crypt-accent); background: rgba(166, 255, 0, 0.1); }
+.ck-badge--stock { color: var(--crypt-accent); border-color: var(--crypt-accent); background: rgba(166, 255, 0, 0.1); }
+.ck-badge--low { color: var(--crypt-amber); border-color: var(--crypt-amber); background: rgba(255, 176, 32, 0.1); }
+.ck-badge--soldout { color: var(--crypt-danger); border-color: var(--crypt-danger); background: rgba(255, 77, 94, 0.1); }
+.ck-badge--info { color: var(--crypt-muted); border-color: var(--crypt-line); background: rgba(155, 150, 179, 0.1); }
+
+/* --- SpiritMeter --- */
+.ck-meter { display: flex; flex-direction: column; gap: 0.35rem; }
+.ck-meter__head { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--crypt-muted); }
+.ck-meter__head strong { color: var(--crypt-text); }
+.ck-meter__track { height: 10px; border-radius: 999px; background: var(--crypt-bg-soft); border: 1px solid var(--crypt-line); overflow: hidden; }
+.ck-meter__fill { height: 100%; background: linear-gradient(90deg, var(--crypt-purple), var(--crypt-accent)); transition: width 0.35s ease; }
+
+/* --- FogModal --- */
+.ck-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 4, 12, 0.82);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 50;
+}
+.ck-modal {
+  background: var(--crypt-panel);
+  border: 1px solid var(--crypt-line);
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), 0 0 40px rgba(139, 92, 246, 0.18);
+  max-width: 480px;
+  width: 100%;
+  padding: 1.4rem;
+}
+.ck-modal__title { font-family: Georgia, 'Times New Roman', serif; font-size: 1.3rem; margin: 0 0 0.6rem; }
+.ck-modal__actions { display: flex; gap: 0.6rem; justify-content: flex-end; margin-top: 1.2rem; flex-wrap: wrap; }
+
+/* --- TombstoneTable --- */
+.ck-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.ck-table th {
+  text-align: left;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--crypt-muted);
+  padding: 0.55rem 0.6rem;
+  border-bottom: 1px solid var(--crypt-line);
+}
+.ck-table td { padding: 0.65rem 0.6rem; border-bottom: 1px solid var(--crypt-line); vertical-align: middle; }
+.ck-table tr:last-child td { border-bottom: none; }
+.ck-table__num { text-align: right; font-variant-numeric: tabular-nums; }
+.ck-table__total td { font-weight: 800; border-top: 2px solid var(--crypt-line); }
+
+/* --- EmptyCrypt --- */
+.ck-empty { text-align: center; padding: 2rem 1rem; color: var(--crypt-muted); }
+.ck-empty__title { font-family: Georgia, 'Times New Roman', serif; color: var(--crypt-text); font-size: 1.15rem; margin: 0.6rem 0 0.3rem; }
+.ck-empty p { margin: 0 0 1rem; }
+
+/* --- Ghost float --- */
+@keyframes ck-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+.ck-ghost-float { animation: ck-float 3.2s ease-in-out infinite; }
